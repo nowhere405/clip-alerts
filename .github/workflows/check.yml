@@ -40,7 +40,7 @@ jobs:
           CHANGELOG_FEED: "https://www.changelog.earth/feed.xml"
           CHANGELOG_WEBHOOK_URL: ${{ secrets.CHANGELOG_WEBHOOK_URL }}
           VALORANT_EVENT: "VCT 2027: Pacific Kickoff"
-          VALORANT_EVENT_EXCLUDE: "Last Chance"
+          VALORANT_EVENT_EXCLUDE: "Last Chance, Qualifier"
           VALORANT_WEBHOOK_URL: ${{ secrets.VALORANT_WEBHOOK_URL }}
         run: python check.py
       - name: Save what was seen
