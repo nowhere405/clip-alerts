@@ -160,18 +160,25 @@ def valorant_matches(page_url="https://www.vlr.gg/matches"):
     return matches
 
 
+def event_matches(event, event_filter):
+    """True when the event name contains the filter and none of the words in VALORANT_EVENT_EXCLUDE."""
+    name = event.lower()
+    excluded = [w.strip().lower() for w in env("VALORANT_EVENT_EXCLUDE").split(",") if w.strip()]
+    return event_filter.lower() in name and not any(w in name for w in excluded)
+
+
 def valorant_live(event_filter):
     return [
         {"id": m["id"], "url": m["url"], "teams": m["teams"], "event": m["event"], "series": m["series"]}
         for m in valorant_matches()
-        if m["status"].upper() == "LIVE" and event_filter.lower() in m["event"].lower()
+        if m["status"].upper() == "LIVE" and event_matches(m["event"], event_filter)
     ]
 
 
 def valorant_results(event_filter):
     return [
         m for m in valorant_matches("https://www.vlr.gg/matches/results")
-        if m["status"].lower() == "completed" and event_filter.lower() in m["event"].lower()
+        if m["status"].lower() == "completed" and event_matches(m["event"], event_filter)
     ]
 
 
